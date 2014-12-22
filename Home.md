@@ -1,6 +1,6 @@
 # Introduction
 
-The SleuthKit is a complete filesystem analysis tool. In the past
+The SleuthKit is a complete file system analysis tool. In the past
 PyFlag shipped a Python binding for a statically compiled version
 which was incorporated in the PyFlag source tree (Version 2.78). That
 version is now very old and does not support HFS+ which SleuthKit 3.1
@@ -139,7 +139,7 @@ Step 1: get an IMG_INFO object (url can be any URL that AFF4 can handle)
 img = pytsk3.Img_Info(url)
 ```
 
-Step 2: Open the filesystem
+Step 2: Open the file system
 ```
 fs = pytsk3.FS_Info(img)
 ```
@@ -176,7 +176,7 @@ Sometimes we want to use image formats that are not available to TSK
 natively. We have seen that in order to obtain the FS_Info object, we
 must supply it with a valid Img_Info object. It is possible to extend
 TSK's support for different image formats by creating a different
-Img_Info object that TSK can use when opening a filesystem on it.
+Img_Info object that TSK can use when opening a file system on it.
 
 The Python wrappers are fully extensible. For example, the following
 implements an AFF4 image class:
@@ -214,7 +214,7 @@ Step 1: get an IMG_INFO object (url can be any URL that AFF4 can handle)
 img = AFF4ImgInfo(url)
 ```
 
-Step 2: Open the filesystem
+Step 2: Open the file system
 ```
 fs = pytsk3.FS_Info(img, offset=options.offset)
 
