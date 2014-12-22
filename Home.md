@@ -53,22 +53,22 @@ API linked above.
 The first task is to list all the files in a directory and their
 sizes:
 
-1. get an IMG_INFO object
+Step 1. get an IMG_INFO object
 ```
 img = pytsk3.Img_Info(url)
 ```
 
-2. Open the filesystem
+Step 2. Open the file system
 ```
 fs = pytsk3.FS_Info(img)
 ```
 
-3. Open the directory node this will open the node based on path or inode as specified.
+Step 3. Open the directory node this will open the node based on path or inode as specified.
 ```
 directory = fs.open_dir(path=path, inode=inode)
 ```
 
-4. Iterate over all files in the directory and print their name. What you get in each iteration is a proxy object for the TSK_FS_FILE struct - you can further dereference this struct into a TSK_FS_NAME and TSK_FS_META structs.
+Step 4. Iterate over all files in the directory and print their name. What you get in each iteration is a proxy object for the TSK_FS_FILE struct - you can further dereference this struct into a TSK_FS_NAME and TSK_FS_META structs.
 ```
 for f in directory:
     print f.info.meta.size, f.info.name.name
@@ -96,17 +96,23 @@ We just pick specific members of these structs to print.
 Now we want to read a file out and write it to stdout (basically the
 same as icat).
 
+Step 1: get an IMG_INFO object
 ```
-## Step 1: get an IMG_INFO object
 img = pytsk3.Img_Info(url)
+```
 
-## Step 2: Open the filesystem
+Step 2: Open the file system
+```
 fs = pytsk3.FS_Info(img)
+```
 
-## Step 3: Open the file using the inode
+Step 3: Open the file using the inode
+```
 f = fs.open_meta(inode = inode)
+```
 
-## Step 4: Read all the data and print to stdout
+Step 4: Read all the data and print to stdout
+```
 offset = 0
 size = f.info.meta.size
 BUFF_SIZE = 1024 * 1024
@@ -128,21 +134,23 @@ due to an early bug in TSK which should be fixed by now.
 We want to list all the blocks that a file allocates (kind of like
 istat).
 
+Step 1: get an IMG_INFO object (url can be any URL that AFF4 can handle)
 ```
-## Step 1: get an IMG_INFO object (url can be any URL that AFF4 can
-## handle)
 img = pytsk3.Img_Info(url)
+```
 
-## Step 2: Open the filesystem
+Step 2: Open the filesystem
+```
 fs = pytsk3.FS_Info(img)
+```
 
-## Step 3: Open the file using the inode
+Step 3: Open the file using the inode
+```
 f = fs.open_meta(inode = inode)
+```
 
-## Step 4: List all blocks allocated by this file. Note that in some
-## filesystems each file has several attributes and each can allocates
-## multiple blocks. So we really need to iterate over all attributes
-## of each file:
+Step 4: List all blocks allocated by this file. Note that in some file systems each file has several attributes and each can allocates multiple blocks. So we really need to iterate over all attributes of each file:
+```
 for attr in f:
     print "Attribute %s, type %s, id %s" % (attr.info.name,
                                             attr.info.type,
@@ -201,11 +209,13 @@ class AFF4ImgInfo(pytsk3.Img_Info):
         """ This is called when we want to close the image """
         self.fd.close()
 
-## Step 1: get an IMG_INFO object (url can be any URL that AFF4 can
-## handle)
+Step 1: get an IMG_INFO object (url can be any URL that AFF4 can handle)
+```
 img = AFF4ImgInfo(url)
+```
 
-## Step 2: Open the filesystem
+Step 2: Open the filesystem
+```
 fs = pytsk3.FS_Info(img, offset=options.offset)
 
 ...
@@ -216,5 +226,5 @@ get_size methods to be a fully functional Img_Info. We then
 instantiate this object, and pass it to FS_Info which automatically
 uses the Python implementation to access the image.
 
-In this way we can provide the sleuthkit with a virtualized image
+In this way we can provide the SleuthKit with a virtualized image
 format, allowing for multiple format support.
