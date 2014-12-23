@@ -28,7 +28,7 @@ img = pytsk3.Img_Info(url="/path/to/image/file")
 volume = pytsk3.Volume_Info(img)
 
 for part in volume:
-    print part.addr, part.desc, part.start, part.len
+    print part.addr, part.desc.decode('utf-8'), part.start, part.len
 ```
 
 **Note: at the moment the volume object is an iterator object that will change state if accessed**
@@ -37,6 +37,8 @@ To retain the state e.g. in a nested construction use:
 ```
 list(volume)
 ```
+
+**Note: that part.desc contains an UTF-8 encoded byte stream.**
 
 # Accessing a file system
 To access a file system via pytsk3 run:
