@@ -83,6 +83,22 @@ sudo ldconfig
 
 **Note that older versions of the SleuthKit came with libtsk3 instead of libtsk.**
 
+# Mac OS X
+
+```
+curl -O https://googledrive.com/host/0B3fBvzttpiiScUxsUm54cG02RDA/tsk4.1.3_external_type.patch
+tar zxfv sleuthkit-4.1.3.tar.gz
+cd sleuthkit-4.1.3
+patch -p0 < ../tsk4.1.3_external_type.patch
+./configure --without-afflib --without-libewf --disable-java --prefix=/usr
+make
+make install DESTDIR=$PWD/osx-pkg
+mkdir -p $PWD/osx-pkg/usr/share/doc/sleuthkit
+cp licenses/* $PWD/osx-pkg/usr/share/doc/sleuthkit
+pkgbuild --root osx-pkg --identifier org.sleuthkit.sleuthkit --version 4.1.3 --ownership recommended sleuthkit.4.1.3.pkg
+sudo installer -target / -pkg sleuthkit.4.1.3.pkg
+```
+
 # Using Microsoft Visual Studio
 To build libtsk with Microsoft Visual Studio you'll need to install Microsoft Visual Studio 2008 (or later). The express version is sufficient. Note that if you want to build 64-bit version of libtsk with the express version you'll need at least 2010.
 
