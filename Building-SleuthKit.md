@@ -84,7 +84,7 @@ sudo ldconfig
 **Note that older versions of the SleuthKit came with libtsk3 instead of libtsk.**
 
 # Mac OS X
-
+To build pkg files run the following command from the build root directory:
 ```
 curl -O https://googledrive.com/host/0B3fBvzttpiiScUxsUm54cG02RDA/tsk4.1.3_external_type.patch
 tar zxfv sleuthkit-4.1.3.tar.gz
@@ -95,8 +95,13 @@ make
 make install DESTDIR=$PWD/osx-pkg
 mkdir -p $PWD/osx-pkg/usr/share/doc/sleuthkit
 cp licenses/* $PWD/osx-pkg/usr/share/doc/sleuthkit
-pkgbuild --root osx-pkg --identifier org.sleuthkit.sleuthkit --version 4.1.3 --ownership recommended sleuthkit.4.1.3.pkg
-sudo installer -target / -pkg sleuthkit.4.1.3.pkg
+pkgbuild --root osx-pkg --identifier org.sleuthkit.sleuthkit --version 4.1.3 --ownership recommended ../sleuthkit-4.1.3.pkg
+cd ..
+```
+
+To install the pkg files run:
+```
+sudo installer -target / -pkg sleuthkit-4.1.3.pkg
 ```
 
 # Using Microsoft Visual Studio
