@@ -89,7 +89,7 @@ python setup.py install
 ld: warning: ignoring file /usr/lib/libtsk.dylib, file was built for x86_64 which is not the architecture being linked (i386): /usr/lib/libtsk.dylib
 ```
 
-On Mac OS X it can be that you explicitly need to define you want to build a 64-bit version of pytsk.
+On Mac OS X it can be necessary that you explicitly need to define you want to build a 64-bit version of pytsk.
 
 ```
 ARCHFLAGS='-arch x86_64' python setup.py build
