@@ -295,3 +295,46 @@ sudo installer -target / -pkg talloc-2.1.1.pkg
 ```
 
 ### pytsk
+To build pkg files run the following command from the build root directory:
+```
+tar xvfz pytsk-20150111.tgz 
+cd pytsk-20150111/
+ARCHFLAGS='-arch x86_64' python setup.py bdist
+mkdir dist/tmp && cd dist/tmp && tar xfvz ../*gz && cd ../..
+mkdir -p dist/tmp/usr/share/doc/pytsk3
+cp LICENSE dist/tmp/usr/share/doc/pytsk3
+pkgbuild --root dist/tmp --identifier com.github.py4n6.pytsk --version 4.1.3-20150111 --ownership recommended ../pytsk3-4.1.3-20150111.pkg
+cd ..
+```
+
+To install the required pkg files run:
+```
+sudo installer -target / -pkg pytsk3-4.1.3-20150111.pkg
+```
+
+#### Troubleshooting
+If you are having talloc package issues, try adding "LDFLAGS=-L/usr/local/lib".
+
+If you are having -mno-fused-madd issues, add "ARCHFLAGS=-Wno-error=unused-command-line-argument-hard-error-in-future"
+
+Test that pytsk installs correctly, by loading the package in a Python interpreter:
+```
+import pytsk3
+```
+
+However if you get the error:
+```
+"Symbol not found: Object_init"
+```
+
+Then you'll need to remove the "inline" keyword from the two lines:
+```
+DLL_PUBLIC inline void Object_init(Object this) { 
+DLL_PUBLIC inline void Object_init(Object);
+```
+
+In the following files:
+```
+./pytsk/class.c
+./pytsk/class.h
+```
