@@ -169,6 +169,14 @@ if ads_attribute:
 
 The underlying behavior of the SleuthKit for file_entry.read_random() seems to be to read the first available $DATA NTFS attribute in case no default (nameless) $DATA NTFS attribute is available e.g. \$Extend\$UsnJrnl.
 
+## Accessing symbolic links
+The file entry symbolic link is stored in the attribute:
+```
+file_entry.info.meta.link
+```
+
+It appears that the SleuthKit does not expose NTFS IO_REPARSE_TAG_MOUNT_POINT or IO_REPARSE_TAG_SYMLINK as a link.
+
 # Also see
 ```
 import pytsk3
