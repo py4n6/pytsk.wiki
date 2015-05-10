@@ -158,7 +158,7 @@ for directory_entry in fs.open_dir(path="/Windows"):
 ```
 ads_attribute = None
 for attribute in file_entry:
-  if attribute.info.name = name_ads:
+  if attribute.info.name == name_ads:
     ads_attribute = attribute
     break
 
