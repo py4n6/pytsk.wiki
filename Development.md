@@ -187,4 +187,4 @@ help(pytsk3.Volume_Info)
 help(pytsk3.FS_Info)
 ```
 
-[Code samples](https://code.google.com/p/pytsk/source/browse/#hg%2Fsamples)
+[Code samples](https://github.com/py4n6/pytsk/tree/master/examples)
