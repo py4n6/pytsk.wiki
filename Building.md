@@ -82,7 +82,7 @@ Also make sure that for setup.py it is only possible to link against one version
 
 You can install pytsk by running:
 ```
-python setup.py install
+sudo python setup.py install
 ```
 ## Mac OS X
 
