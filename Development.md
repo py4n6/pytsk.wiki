@@ -148,6 +148,8 @@ for directory_entry in fs.open_dir(path="/Windows"):
 
 **Note that not every directory entry necessarily has the .info or .info.name property.**
 
+**Note that not every directory entry is allocated. Unallocated directory entries either have no .info.meta member or the .info.name.flags member has TSK_FS_NAME_FLAG_UNALLOC set.**
+
 **Note that (at the moment January 19, 2014) directory_entry.info.name.name contains a UTF-8 formatted binary string.**
 
 **Note that this will include the directory entries "." (self), ".." (parent) and entries recovered by the SleuthKit.**
