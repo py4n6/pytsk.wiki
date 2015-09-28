@@ -12,14 +12,13 @@ Or directly packaged with different package managers:
 * Using RedHat package tools (RPM)
 * Using Mac OS X pkgbuild
 
-**Note: it is advised to use a recent version of the SleuthKit.**
+**Note: it is advised to use a recent version of the SleuthKit namely 4.2.0.**
 
+## Sleuthkit 4.1.3
 **Note: that there are issues with using SleuthKit 4.1.3 in combination with pytsk.**
 
-* the interpretation of IMG_RAW_INFO inside the SleuthKit causes it to segfault and now requires pytsk to use TSK_IMG_TYPE_EXTERNAL which needs to be patched into SleuthKit 4.1.3
+* the interpretation of IMG_RAW_INFO inside the SleuthKit causes it to segfault and now requires pytsk to use TSK_IMG_TYPE_EXTERNAL which needs to be patched into SleuthKit 4.1.3 with [this patch](https://googledrive.com/host/0B3fBvzttpiiScUxsUm54cG02RDA/tsk4.1.3_external_type.patch) 
 * the use of ant in the SleuthKit Makefiles prevents building a DEB file. For the time being the solution is to remove these statements manually and run: `autoreconf -fiv`
-
-For the time being we recommend either using SleuthKit 4.1.2 or SleuthKit 4.1.3 with [this patch](https://googledrive.com/host/0B3fBvzttpiiScUxsUm54cG02RDA/tsk4.1.3_external_type.patch) applied.
 
 # Getting the source
 ## Source package
