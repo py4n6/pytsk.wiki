@@ -241,16 +241,18 @@ sudo rpm -ivh dist/pytsk3-4.1.2-1.x86_64.rpm
 ```
 
 # Using Mac OS X pkgbuild
+**Note that Mac OS X 10.11 (El Capitan) disallows installation in /usr by default, hence we use /usr/local**
+
 ### libtalloc
 Download the latest source package from: http://www.samba.org/ftp/talloc/
 
 To build pkg files run the following command from the build root directory:
 ```
-tar xfvz talloc-2.1.1.tar.gz
-cd talloc-2.1.1
-./configure --without-gettext --disable-python --disable-rpath --prefix=/usr
+tar xfvz talloc-2.1.5.tar.gz
+cd talloc-2.1.5
+./configure --without-gettext --disable-python --disable-rpath --prefix=/usr/local
 make install DESTDIR=$PWD/osx-pkg
-install_name_tool -id "/usr/lib/libtalloc.dylib" osx-pkg/usr/lib/libtalloc.2.1.1.dylib
+install_name_tool -id "/usr/local/lib/libtalloc.dylib" osx-pkg/usr/local/lib/libtalloc.2.1.5.dylib
 ```
 
 There is one issue with the talloc library. The shared libraries inside the dylib/so files point to the build directory instead of their respective library files. This needs to be fixed using install_tool_name.
@@ -264,8 +266,8 @@ find osx-pkg -type f | grep -E "(dylib|so)$"
 
 An example:
 ```
-osx-pkg/usr/lib/libpytalloc-util.2.1.1.dylib
-osx-pkg/usr/lib/libtalloc.2.1.1.dylib
+osx-pkg/usr/lib/libpytalloc-util.2.1.5.dylib
+osx-pkg/usr/lib/libtalloc.2.1.5.dylib
 osx-pkg/usr/lib/python2.7/site-packages/talloc.so
 ```
 
@@ -274,24 +276,24 @@ Each of these files needs to be inspected using "otool -LT", eg:
 otool -LT osx-pkg/usr/lib/python2.7/site-packages/talloc.so 
 ```
 
-What we are looking for here are signs that the so|dylib file is trying to load shared libraries from the build path instead of the final library path, eg:
+What we are looking for here are signs that the so|dylib file is trying to load shared libraries from the build path instead of the final library path, e.g.:
 ```
-/build/dependencies/talloc-2.1.1/bin/default/libtalloc.dylib
+/build/dependencies/talloc-2.1.5/bin/default/libtalloc.dylib
 ```
 
 To fix that use the install_name_tool like this:
 ```
-install_name_tool -change "/build/dependencies/talloc-2.1.1/bin/default/libtalloc.dylib" "/usr/lib/libtalloc.dylib" osx-pkg/usr/lib/libpytalloc-util.2.1.1.dylib
+install_name_tool -change "/build/dependencies/talloc-2.1.5/bin/default/libtalloc.dylib" "/usr/lib/libtalloc.dylib" osx-pkg/usr/lib/libpytalloc-util.2.1.5.dylib
 ```
 
 Once all shared library paths have been fixed we can move on to finish the installation (n.b. there are typically wrong library paths in every dylib|so file, and they all need to be fixed).
 ```
-pkgbuild --root osx-pkg --identifier org.samba.talloc --version 2.1.1 --ownership recommended ../talloc-2.1.1.pkg
+pkgbuild --root osx-pkg --identifier org.samba.talloc --version 2.1.5 --ownership recommended ../talloc-2.1.5.pkg
 ```
 
 To install the required pkg files run:
 ```
-sudo installer -target / -pkg talloc-2.1.1.pkg
+sudo installer -target / -pkg talloc-2.1.5.pkg
 ```
 
 ### pytsk
