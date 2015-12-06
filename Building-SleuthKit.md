@@ -295,18 +295,18 @@ sudo rpm -ivh RPMS/x86_64/sleuthkit-libs-4.1.2-1.x86_64.rpm RPMS/x86_64/sleuthki
 ```
 
 # Using Mac OS X pkgbuild
+*Note that Mac OS X 10.11 (El Capitan) disallows installation in /usr by default hence we use /usr/local*
+
 To build pkg files run the following command from the build root directory:
 ```
-curl -O https://googledrive.com/host/0B3fBvzttpiiScUxsUm54cG02RDA/tsk4.1.3_external_type.patch
-tar zxfv sleuthkit-4.1.3.tar.gz
-cd sleuthkit-4.1.3
-patch -p0 < ../tsk4.1.3_external_type.patch
-./configure --without-afflib --without-libewf --disable-java --prefix=/usr
+tar zxfv sleuthkit-4.2.0.tar.gz
+cd sleuthkit-4.2.0
+./configure --without-afflib --without-libewf --disable-java --prefix=/usr/local
 make
 make install DESTDIR=$PWD/osx-pkg
-mkdir -p $PWD/osx-pkg/usr/share/doc/sleuthkit
-cp licenses/* $PWD/osx-pkg/usr/share/doc/sleuthkit
-pkgbuild --root osx-pkg --identifier org.sleuthkit.sleuthkit --version 4.1.3 --ownership recommended ../sleuthkit-4.1.3.pkg
+mkdir -p $PWD/osx-pkg/usr/local/share/doc/sleuthkit
+cp licenses/* $PWD/osx-pkg/usr/local/share/doc/sleuthkit
+pkgbuild --root osx-pkg --identifier org.sleuthkit.sleuthkit --version 4.2.0 --ownership recommended ../sleuthkit-4.2.0.pkg
 cd ..
 ```
 
