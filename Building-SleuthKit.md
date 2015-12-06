@@ -295,7 +295,7 @@ sudo rpm -ivh RPMS/x86_64/sleuthkit-libs-4.1.2-1.x86_64.rpm RPMS/x86_64/sleuthki
 ```
 
 # Using Mac OS X pkgbuild
-*Note that Mac OS X 10.11 (El Capitan) disallows installation in /usr by default hence we use /usr/local*
+**Note that Mac OS X 10.11 (El Capitan) disallows installation in /usr by default, hence we use /usr/local**
 
 To build pkg files run the following command from the build root directory:
 ```
