@@ -299,13 +299,13 @@ sudo installer -target / -pkg talloc-2.1.5.pkg
 ### pytsk
 To build pkg files run the following command from the build root directory:
 ```
-tar xvfz pytsk-20150111.tgz 
-cd pytsk-20150111/
+tar xvfz pytsk-20150406.tgz 
+cd pytsk-20150406/
 ARCHFLAGS='-arch x86_64' python setup.py bdist
 mkdir dist/tmp && cd dist/tmp && tar xfvz ../*gz && cd ../..
-mkdir -p dist/tmp/usr/share/doc/pytsk3
-cp LICENSE dist/tmp/usr/share/doc/pytsk3
-pkgbuild --root dist/tmp --identifier com.github.py4n6.pytsk --version 4.1.3-20150111 --ownership recommended ../pytsk3-4.1.3-20150111.pkg
+mkdir -p dist/tmp/usr/local/share/doc/pytsk3
+cp LICENSE dist/tmp/usr/local/share/doc/pytsk3
+pkgbuild --root dist/tmp --identifier com.github.py4n6.pytsk --version 4.2.0-20150406 --ownership recommended ../pytsk3-4.2.0-20150406.pkg
 cd ..
 ```
 
