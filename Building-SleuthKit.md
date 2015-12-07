@@ -100,7 +100,7 @@ Build the solution.
 ## Visual Studio 2010 build
 Use the Visual Studio 2010 solution files provided with the source.
 ```
-C:\build\sleuthkit-4.1.2\win32\win-tsk.sln
+C:\build\sleuthkit-4.2.2\win32\win-tsk.sln
 ```
 
 Select the "Release" configuration and corresponding platform e.g. "x64".
@@ -111,6 +111,8 @@ Also see section "Microsoft Visual Studio 2010 express and 64-bit compilation".
 
 ### Removing libewf support
 To remove libewf support open the solution file in Visual Studio and select the "Release" configuration and corresponding platform e.g. "x64".
+
+**Note instructions below also remove compressed HFS support**
 
 Select the properties of the "libtsk" project, make sure to edit the "Release" configuration for the right platform.
 
