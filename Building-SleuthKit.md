@@ -314,5 +314,5 @@ cd ..
 
 To install the pkg files run:
 ```
-sudo installer -target / -pkg sleuthkit-4.1.3.pkg
+sudo installer -target / -pkg sleuthkit-4.2.0.pkg
 ```
