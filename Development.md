@@ -132,7 +132,14 @@ For file systems that provide a larger granularity there is a nano-attribute ava
 file_entry.info.meta.atime_nano
 ```
 
-**Note that the SleuthKit can has conversions issues with timestamps outside the range 1970 - 2038 for NTFS.**
+**Note that in SleuthKit 4.2.0 the granularity of the nano-attribute was granularity from 100 nano seconds to 1 nano seconds.**
+```
+nano_value = file_entry.info.meta.atime_nano
+if pytsk3.TSK_VERSION_NUM < 0x040200ff:
+  nano_value *= 100
+```
+
+**Note that the SleuthKit can have conversions issues with timestamps outside the range 1970 - 2038 for NTFS.**
 
 Also see: https://github.com/sleuthkit/sleuthkit/pull/323
 
