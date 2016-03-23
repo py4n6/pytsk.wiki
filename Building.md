@@ -13,7 +13,7 @@ Or directly packaged with different package managers:
 * Using RedHat package tools (RPM)
 * Using Mac OS X pkgbuild
 
-**Note: that there are issues with using SleuthKit 4.1.3 in combination with pytsk. See [Building SleuthKit](https://github.com/py4n6/pytsk/wiki/Building-SleuthKit) for more information.**
+**Note that as of February 26, 2016 pytsk bundles a version of libtsk and is no longer linked against. So there no longer is a need to separately build libtsk.**
 
 Check [Troubleshooting](https://github.com/py4n6/pytsk/wiki/Troubleshooting) if you run into issues building pytsk.
 
@@ -60,8 +60,6 @@ Before you build pytsk and tools using GNU Compiler Collection (GCC) you'll need
 * a Mac OS X machine, you have XCode (with command line tools) or MacPorts (or equivalent)
 * a Windows machine, you have [Microsoft Visual C++ Compiler for Python 2.7](https://www.microsoft.com/en-us/download/details.aspx?id=44266) or Visual Studio
 
-**Note that as of February 26, 2016 pytsk bundles a version of libtsk and is no longer linked against.**
-
 Change into the source directory and run the following commands to build pytsk:
 ```
 python setup.py build
@@ -86,7 +84,7 @@ If not set the VS90COMNTOOLS to match VS100COMNTOOLS:
 set VS90COMNTOOLS=%VS100COMNTOOLS%
 ```
 
-**Note the name of the environment variable differs per Visual Studio version,**
+**Note the name of the environment variable differs per Visual Studio version.**
 
 # Using Minimalist GNU for Windows (MinGW)
 
