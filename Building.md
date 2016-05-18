@@ -58,7 +58,6 @@ Before you build pytsk and tools using GNU Compiler Collection (GCC) you'll need
 
 * a Linux machine, you have build-essential (Debian-based) or the Development Tools (RedHat-based) installed.
 * a Mac OS X machine, you have XCode (with command line tools) or MacPorts (or equivalent)
-* a Windows machine, you have [Microsoft Visual C++ Compiler for Python 2.7](https://www.microsoft.com/en-us/download/details.aspx?id=44266) or Visual Studio
 
 Change into the source directory and run the following commands to build pytsk:
 ```
@@ -70,7 +69,21 @@ To install:
 python setup.py install
 ```
 
-## Visual Studio
+# Visual Studio
+
+Before you build pytsk and tools using Visual Studio you'll need to have the necessary compilation and build tools installed. Make sure that on a Windows machine, you have [Microsoft Visual C++ Compiler for Python 2.7](https://www.microsoft.com/en-us/download/details.aspx?id=44266) or Visual Studio.
+
+Change into the source directory and run the following commands to build pytsk:
+```
+python setup.py build
+```
+
+To install:
+```
+python setup.py install
+```
+
+## Visual Studio 2010 and later
 
 Since Python 2.7 expects Visual Studio 2008 for setup.py to work with Visual Studio 2010 we need to run it from either the "Visual Studio Command Prompt (2010)" or "Windows SDK 7.1 Command Prompt" (or equivalent).
 
