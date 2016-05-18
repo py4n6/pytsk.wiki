@@ -152,7 +152,7 @@ yum install rpm-build python-devel libtalloc-devel
 
 To build:
 ```
-python setup.py bdist_rpm
+python2 setup.py bdist_rpm && python3 setup.py bdist_rpm
 ```
 
 This will create several files in the dist sub directory including:
