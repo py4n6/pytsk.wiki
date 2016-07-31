@@ -23,17 +23,19 @@ Check [Troubleshooting](https://github.com/py4n6/pytsk/wiki/Troubleshooting) if 
 
 To get the source package go to the [downloads page](https://github.com/py4n6/pytsk/releases) and download the file named:
 ```
-pytsk-<version>.tgz
+pytsk3-<version>.tar.gz
 ```
+
+**Note: the Source code .zip and .tar.gz files are not distribution packages and therefore do not included files necessary for a stand-alone build.**
 
 The source package can be extracted by running:
 ```
-tar xfv pytsk-<version>.tgz
+tar xfv pytsk3-<version>.tgz
 ```
 
 This will create the source directory:
 ```
-pytsk
+pytsk3
 ```
 
 ## Git
