@@ -37,7 +37,7 @@ python setup.py build
 python setup.py install
 ```
 
-At the top level of the source tree.
+At the top level of the source tree. For more information see [Building](https://github.com/py4n6/pytsk/wiki/Building).
 
 The Python binding is auto-generated from the libtsk3 header files
 using a small OO C shim. This means that most of the fields in many of
