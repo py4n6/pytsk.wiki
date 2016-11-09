@@ -229,14 +229,14 @@ for part in volume:
     print part.addr, part.desc.decode('utf-8'), part.start, part.len
 ```
 
-*Note: at the moment the volume object is an iterator object that will change state if accessed*
+**Note: at the moment the volume object is an iterator object that will change state if accessed**
 
 To retain the state e.g. in a nested construction use:
 ```
 list(volume)
 ```
 
-*Note: that part.desc contains an UTF-8 encoded byte stream.*
+**Note: that part.desc contains an UTF-8 encoded byte stream.**
 
 # Accessing a file system
 To access a file system via pytsk3 run:
@@ -266,7 +266,7 @@ A file entry can also be accessed based on its "inode":
 file_entry = fs.open_meta(inode=15)
 ```
 
-*Note: that the term inode applied to the abstraction the SleuthKit provides, which can also apply to file systems that do not define inodes e.g. NTFS.*
+**Note: that the term inode applied to the abstraction the SleuthKit provides, which can also apply to file systems that do not define inodes e.g. NTFS.**
 
 Note that there is a difference between open and open_meta, from: http://www.sleuthkit.org/sleuthkit/docs/api-docs/fspage.html
 
@@ -282,7 +282,7 @@ The file entry type is stored in the attribute:
 file_entry.info.meta.type
 ```
 
-*Note that not every file entry necessarily has the .info or .info.meta property.*
+**Note that not every file entry necessarily has the .info or .info.meta property.**
 
 This attribute contains a value of pytsk3.TSK_FS_META_TYPE_ENUM, e.g. to determine if a file entry is a "regular" file.
 ```
@@ -298,7 +298,7 @@ The file entry address is stored in the attribute:
 file_entry.info.meta.addr
 ```
 
-*Note that not every file entry necessarily has the .info or .info.meta property.*
+**Note that not every file entry necessarily has the .info or .info.meta property.**
 
 The address is also referred to as the inode by the SleuthKit.
 
@@ -321,23 +321,26 @@ file_entry.info.meta.mtime
 ```
 
 The file entry creation time (or birth time) is stored in the attribute:
+
 ```
 file_entry.info.meta.crtime
 ```
 
 For file systems that provide a larger granularity there is a nano-attribute available e.g. for the atime:
+
 ```
 file_entry.info.meta.atime_nano
 ```
 
-*Note that in SleuthKit 4.2.0 the granularity of the nano-attribute was granularity from 100 nano seconds to 1 nano seconds.*
+**Note that in SleuthKit 4.2.0 the granularity of the nano-attribute was granularity from 100 nano seconds to 1 nano seconds.**
+
 ```
 nano_value = file_entry.info.meta.atime_nano
 if pytsk3.TSK_VERSION_NUM < 0x040200ff:
   nano_value *= 100
 ```
 
-*Note that the SleuthKit can have conversions issues with timestamps outside the range 1970 - 2038 for NTFS.*
+**Note that the SleuthKit can have conversions issues with timestamps outside the range 1970 - 2038 for NTFS.**
 
 Also see: https://github.com/sleuthkit/sleuthkit/pull/323
 
@@ -351,17 +354,18 @@ for directory_entry in fs.open_dir(path="/Windows"):
       pass
 ```
 
-*Note that not every directory entry necessarily has the .info or .info.name property.*
+**Note that not every directory entry necessarily has the .info or .info.name property.**
 
-*Note that not every directory entry is allocated. Unallocated directory entries either have no .info.meta member or the .info.name.flags member has TSK_FS_NAME_FLAG_UNALLOC set.*
+**Note that not every directory entry is allocated. Unallocated directory entries either have no .info.meta member or the .info.name.flags member has TSK_FS_NAME_FLAG_UNALLOC set.**
 
-*Note that (at the moment January 19, 2014) directory_entry.info.name.name contains a UTF-8 formatted binary string.*
+**Note that (at the moment January 19, 2014) directory_entry.info.name.name contains a UTF-8 formatted binary string.**
 
-*Note that this will include the directory entries "." (self), ".." (parent) and entries recovered by the SleuthKit.*
+**Note that this will include the directory entries "." (self), ".." (parent) and entries recovered by the SleuthKit.**
 
-*Note that the SleuthKit will also expose virtual directories like "/$OrphanFiles"*
+**Note that the SleuthKit will also expose virtual directories like "/$OrphanFiles"**
 
 ## Accessing a alternate data stream (NTFS)
+
 ```
 ads_attribute = None
 for attribute in file_entry:
