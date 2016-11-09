@@ -398,4 +398,4 @@ help(pytsk3.Volume_Info)
 help(pytsk3.FS_Info)
 ```
 
-[Code exsamples](https://github.com/py4n6/pytsk/tree/master/examples)
+[Code examples](https://github.com/py4n6/pytsk/tree/master/examples)
