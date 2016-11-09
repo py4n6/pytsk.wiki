@@ -6,21 +6,25 @@ The first task is to list all the files in a directory and their
 sizes:
 
 Step 1. get an IMG_INFO object
+
 ```
 img = pytsk3.Img_Info(url)
 ```
 
 Step 2. Open the file system
+
 ```
 fs = pytsk3.FS_Info(img)
 ```
 
 Step 3. Open the directory node this will open the node based on path or inode as specified.
+
 ```
 directory = fs.open_dir(path=path, inode=inode)
 ```
 
 Step 4. Iterate over all files in the directory and print their name. What you get in each iteration is a proxy object for the TSK_FS_FILE struct - you can further dereference this struct into a TSK_FS_NAME and TSK_FS_META structs.
+
 ```
 for f in directory:
     print f.info.meta.size, f.info.name.name
@@ -45,25 +49,28 @@ We just pick specific members of these structs to print.
 
 ## Reading a file
 
-Now we want to read a file out and write it to stdout (basically the
-same as icat).
+Now we want to read a file out and write it to stdout (basically the same as icat).
 
 Step 1: get an IMG_INFO object
+
 ```
 img = pytsk3.Img_Info(url)
 ```
 
 Step 2: Open the file system
+
 ```
 fs = pytsk3.FS_Info(img)
 ```
 
 Step 3: Open the file using the inode
+
 ```
 f = fs.open_meta(inode = inode)
 ```
 
 Step 4: Read all the data and print to stdout
+
 ```
 offset = 0
 size = f.info.meta.size
@@ -83,15 +90,16 @@ due to an early bug in TSK which should be fixed by now.
 
 ## List all the blocks allocated for a file
 
-We want to list all the blocks that a file allocates (kind of like
-istat).
+We want to list all the blocks that a file allocates (kind of like istat).
 
 Step 1: get an IMG_INFO object (url can be any URL that AFF4 can handle)
+
 ```
 img = pytsk3.Img_Info(url)
 ```
 
 Step 2: Open the file system
+
 ```
 fs = pytsk3.FS_Info(img)
 ```
@@ -102,6 +110,7 @@ f = fs.open_meta(inode = inode)
 ```
 
 Step 4: List all blocks allocated by this file. Note that in some file systems each file has several attributes and each can allocates multiple blocks. So we really need to iterate over all attributes of each file:
+
 ```
 for attr in f:
     print "Attribute %s, type %s, id %s" % (attr.info.name,
@@ -112,6 +121,7 @@ for attr in f:
 ```
 
 Example output:
+
 ```
 Attribute N/A, type TSK_FS_ATTR_TYPE_NTFS_SI, id 0
 Attribute N/A, type TSK_FS_ATTR_TYPE_NTFS_FNAME, id 3
@@ -160,13 +170,16 @@ class AFF4ImgInfo(pytsk3.Img_Info):
     def close(self):
         """ This is called when we want to close the image """
         self.fd.close()
+```
 
 Step 1: get an IMG_INFO object (url can be any URL that AFF4 can handle)
+
 ```
 img = AFF4ImgInfo(url)
 ```
 
 Step 2: Open the file system
+
 ```
 fs = pytsk3.FS_Info(img, offset=options.offset)
 
@@ -188,6 +201,7 @@ pytsk3 (as of February 17, 2014) comes with 2 different version numbers:
 * the version of the pytsk3 code.
 
 To obtain the SleuthKit version:
+
 ```
 import pytsk3
 
@@ -195,6 +209,7 @@ print pytsk3.TSK_VERSION_STR
 ```
 
 To obtain the pytsk3 version:
+
 ```
 import pytsk3
 
