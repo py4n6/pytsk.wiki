@@ -52,8 +52,6 @@ functionality using this shim (e.g. traversing and iterating over
 lists etc). The authoritative source of documentation is the library
 API linked above.
 
-https://travis-ci.org/py4n6/pytsk
-
 ### Project status
 
 [Travis-CI](https://travis-ci.org/) | [AppVeyor](https://ci.appveyor.com) | [PyPI](https://pypi.python.org/pypi)
