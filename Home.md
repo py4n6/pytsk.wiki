@@ -52,3 +52,10 @@ functionality using this shim (e.g. traversing and iterating over
 lists etc). The authoritative source of documentation is the library
 API linked above.
 
+https://travis-ci.org/py4n6/pytsk
+
+### Project status
+
+[Travis-CI](https://travis-ci.org/) | [AppVeyor](https://ci.appveyor.com) | [Codecov](https://codecov.io/) | [PyPI](https://pypi.python.org/pypi)
+--- | --- | --- | --- 
+[![Build Status](https://travis-ci.org/py4n6/pytsk.svg)](https://travis-ci.org/py4n6/pytsk) | [![Build status](https://ci.appveyor.com/api/projects/status/gnpuc1rgjumaghtj/branch/master?svg=true)](https://ci.appveyor.com/project/py4n6/pytsk/branch/master) | [![codecov](https://codecov.io/gh/py4n6/pytsk/branch/master/graph/badge.svg)](https://codecov.io/gh/py4n6/pytsk) | [![PyPI version](https://badge.fury.io/py/pytsk.svg)](https://badge.fury.io/py/pytsk)
