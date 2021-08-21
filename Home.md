@@ -55,5 +55,5 @@ API linked above.
 ### Project status
 
 GitHub Actions | [PyPI](https://pypi.python.org/pypi)
---- | --- | ---
+--- | ---
 [![build](https://github.com/py4n6/pytsk/actions/workflows/build.yml/badge.svg)](https://github.com/py4n6/pytsk/actions/workflows/build.yml) | [![PyPI version](https://badge.fury.io/py/pytsk3.svg)](https://badge.fury.io/py/pytsk3)
