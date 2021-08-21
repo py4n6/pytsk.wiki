@@ -27,7 +27,7 @@ Step 4. Iterate over all files in the directory and print their name. What you g
 
 ```
 for f in directory:
-    print f.info.meta.size, f.info.name.name
+    print(f.info.meta.size, f.info.name.name)
 ```
 
 The specified url can be any URL that TSK understands. Note that TSK
@@ -82,7 +82,7 @@ while offset < size:
     if not data: break
 
     offset += len(data)
-    print data
+    print(data)
 ```
 
 Note that we go into some length to not read the slack here. This is
@@ -113,11 +113,11 @@ Step 4: List all blocks allocated by this file. Note that in some file systems e
 
 ```
 for attr in f:
-    print "Attribute %s, type %s, id %s" % (attr.info.name,
+    print("Attribute %s, type %s, id %s" % (attr.info.name,
                                             attr.info.type,
-                                            attr.info.id)
+                                            attr.info.id))
     for run in attr:
-        print "   Blocks %s to %s (%s blocks)" % (run.addr, run.addr + run.len, run.len)
+        print("   Blocks %s to %s (%s blocks)" % (run.addr, run.addr + run.len, run.len))
 ```
 
 Example output:
@@ -205,7 +205,7 @@ To obtain the SleuthKit version:
 ```
 import pytsk3
 
-print pytsk3.TSK_VERSION_STR
+print(pytsk3.TSK_VERSION_STR)
 ```
 
 To obtain the pytsk3 version:
@@ -213,7 +213,7 @@ To obtain the pytsk3 version:
 ```
 import pytsk3
 
-print pytsk3.get_version()
+print(pytsk3.get_version())
 ```
 
 # Iterating volumes
@@ -226,7 +226,7 @@ img = pytsk3.Img_Info(url="/path/to/image/file")
 volume = pytsk3.Volume_Info(img)
 
 for part in volume:
-    print part.addr, part.desc.decode('utf-8'), part.start, part.len
+    print(part.addr, part.desc.decode('utf-8'), part.start, part.len)
 ```
 
 **Note: at the moment the volume object is an iterator object that will change state if accessed**
@@ -287,9 +287,9 @@ file_entry.info.meta.type
 This attribute contains a value of pytsk3.TSK_FS_META_TYPE_ENUM, e.g. to determine if a file entry is a "regular" file.
 ```
 if file_entry.info.meta.type == pytsk3.TSK_FS_META_TYPE_REG:
-    print "A file :)"
+    print("A file")
 else:
-    print "Not a file :("
+    print("Not a file")
 ```
 
 ## Determining the file entry address
@@ -349,7 +349,7 @@ Also see: https://github.com/sleuthkit/sleuthkit/pull/323
 for directory_entry in fs.open_dir(path="/Windows"):
     directory_entry = directory_entry.info.name.name
     try:
-      print directory_entry.decode("utf8")
+      print(directory_entry.decode("utf8"))
     except UnicodeError:
       pass
 ```
