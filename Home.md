@@ -54,6 +54,6 @@ API linked above.
 
 ### Project status
 
-[Travis-CI](https://travis-ci.com/) | [AppVeyor](https://ci.appveyor.com) | [PyPI](https://pypi.python.org/pypi)
+GitHub Actions | [AppVeyor](https://ci.appveyor.com) | [PyPI](https://pypi.python.org/pypi)
 --- | --- | ---
-[![Build Status](https://travis-ci.com/py4n6/pytsk.svg)](https://travis-ci.com/py4n6/pytsk) | [![Build status](https://ci.appveyor.com/api/projects/status/gnpuc1rgjumaghtj/branch/master?svg=true)](https://ci.appveyor.com/project/py4n6/pytsk/branch/master) | [![PyPI version](https://badge.fury.io/py/pytsk3.svg)](https://badge.fury.io/py/pytsk3)
+[![build](https://github.com/py4n6/pytsk/actions/workflows/build.yml/badge.svg)](https://github.com/py4n6/pytsk/actions/workflows/build.yml) | [![PyPI version](https://badge.fury.io/py/pytsk3.svg)](https://badge.fury.io/py/pytsk3)
